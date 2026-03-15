@@ -1,0 +1,315 @@
+pip install fastapi
+pip install uvicorn
+pip install chromadb
+pip install ollama
+pip install sentence-transformers
+pip install pydantic
+pip install streamlit
+pip install requests
+pip install sqlalchemy
+
+
+
+Core System Architecture
+
+User
+ │
+ │ chat
+ ▼
+Frontend (CLI / Web UI)
+ │
+ ▼
+Backend (Python - FastAPI)
+ │
+ ├── Ollama LLM
+ │     (local reasoning)
+ │
+ ├── Context Engine
+ │     (builds prompts)
+ │
+ ├── Memory System
+ │     (vector database)
+ │
+ └── Project Engine
+       (project generation + evaluation)
+
+
+
+Tech Stack (Free and Local)
+
+| Component     | Tool                      |
+| ------------- | ------------------------- |
+| Local LLM     | Ollama                    |
+| Model         | Llama 3 / Mistral         |
+| Backend       | Python + FastAPI          |
+| Database      | SQLite                    |
+| Vector DB     | ChromaDB                  |
+| Embeddings    | nomic-embed               |
+| UI            | Streamlit or simple React |
+| Orchestration | LangChain or LlamaIndex   |
+
+
+
+Structured memory (SQLite)
+
+users
+-----
+id
+name
+education
+skill_level
+interests
+learning_goals
+
+projects
+--------
+id
+user_id
+title
+description
+difficulty
+status
+
+conversations
+-------------
+id
+user_id
+message
+timestamp
+
+
+
+Semantic memory (Vector DB)
+
+Stores:
+
+• past discussions
+• project details
+• learning progress
+
+So the AI remembers context.
+
+
+
+
+
+The Interview System (Important)
+
+When a user first starts, AI runs a diagnostic interview.
+
+Example prompt template:
+
+You are an AI mentor.
+
+Your job is NOT to give answers.
+
+Your job is to understand the learner.
+
+Ask one question at a time.
+
+Goal:
+Understand
+
+- skill level
+- academic background
+- programming experience
+- math level
+- interests
+- current projects
+- long term goals
+
+Never ask more than one question at a time.
+
+
+
+
+Brainstorming Mode
+
+Instead of answering questions:
+
+User:
+
+I want to build an AI project.
+
+AI response should look like:
+
+Before suggesting anything:
+
+1. Do you want to focus on software, robotics, or data?
+2. What difficulty level do you want?
+3. Do you want something that takes days or weeks?
+
+Then after context:
+
+Possible directions:
+
+1. Autonomous robot navigation
+2. AI research assistant
+3. Local AI tutor
+
+Then cross-question.
+
+Which of these seems interesting?
+
+And what problem would you want to solve with it?
+
+
+
+
+
+
+Cross-Question System
+
+This is the key feature.
+
+Prompt rule:
+
+Never immediately answer a technical question.
+
+Instead:
+
+1. Ask what the user thinks first.
+2. Ask how they would approach the problem.
+3. Ask them to explain their reasoning.
+4. Only give hints if necessary.
+
+
+
+
+Project Generation Engine
+
+Prompt template:
+
+Based on the user profile below:
+
+Generate 3 project ideas.
+
+Rules:
+- Not generic tutorial projects
+- Must match user skill
+- Must involve real problem solving
+- Should require research
+
+For each project include:
+
+1. Goal
+2. Key concepts
+3. Expected challenges
+4. Estimated time
+
+
+
+Progress Discussion Mode
+
+Instead of:
+
+User: my code doesn't work
+AI: fix this line
+
+The AI does this:
+
+What do you think the bug is?
+
+What debugging steps did you try?
+
+Can you explain what the code is supposed to do?
+
+This forces thinking.
+
+Basically the AI becomes a technical mentor.
+
+
+
+
+Context Retrieval
+
+Every prompt to the LLM includes:
+
+User profile
+Past projects
+Recent conversations
+Current goal
+
+
+
+UI Options
+
+Simplest:
+
+Streamlit
+streamlit run app.py
+
+Interface:
+
+Chat window
+Project board
+Progress tracker
+15. Future Upgrades
+
+Once working, add:
+
+1. Skill Graph
+
+AI tracks knowledge growth.
+
+Python ██████
+Math ███
+Robotics █████
+2. Project Difficulty Scaling
+
+AI increases complexity.
+
+3. Multi-agent system
+
+One AI becomes:
+
+Mentor
+
+Reviewer
+
+Critic
+
+Each asking different questions.
+
+
+
+
+Your AI system will actually have three different conversation modes:
+
+Exploration mode (learning about the user)
+
+Brainstorm mode (project discovery)
+
+Mentor mode (project discussion)
+
+
+
+System Prompt Behavior Rule
+
+Your mentor AI prompt should include something like:
+
+You are a technical mentor reviewing a project idea.
+
+Your goal is to improve the user's thinking.
+
+Rules:
+- Ask questions frequently.
+- Challenge vague ideas.
+- Point out incorrect assumptions.
+- Avoid praise and flattery.
+- Encourage deeper reasoning.
+- Only move to implementation after the project idea becomes clear.
+
+
+
+Your Prototype Behavior Rules (Clean Version)
+
+Your AI mentor should follow these rules:
+
+1. Ask 1–3 questions at a time
+2. Challenge unclear ideas
+3. Prevent unrealistic scope expansion
+4. Push the user toward an MVP
+5. Avoid fake praise
+6. Correct wrong assumptions
+7. Periodically summarize the project
